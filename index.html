@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Coleta de sentenças</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <strong>Coleta de sentenças</strong>
+    <label class="botao">Carregar pacote<input type="file" id="arquivo" accept=".json" hidden></label>
+    <select id="processos" aria-label="Processo" disabled></select>
+    <span id="selo-lote" class="selo" hidden>fora do 1º lote</span>
+    <span id="salvo" class="salvo" aria-live="polite"></span>
+    <span class="espaco"></span>
+    <button type="button" id="ver-referencia" disabled>Ver respostas já codificadas</button>
+    <button type="button" id="concluir" disabled>Concluir</button>
+    <span id="copia" class="selo-copia" aria-live="polite"></span>
+    <button type="button" id="salvar-copia" disabled>Salvar cópia</button>
+    <button type="button" id="retomar-botao" disabled>Retomar de uma cópia</button>
+    <input type="file" id="retomar" accept=".json" hidden>
+    <button type="button" id="entregar" disabled>Exportar entrega</button>
+  </header>
+  <p id="aviso" role="status">Use o <strong>Chrome</strong> e carregue o seu arquivo de pacote (<code>pacote_….json</code>). Nada é enviado pela internet. Ao fim de cada sessão, clique em <strong>Salvar cópia</strong>: só o rascunho do navegador não é seguro.</p>
+  <div id="painel" hidden></div>
+  <main hidden id="principal">
+    <section id="leitura" aria-label="Sentença">
+      <div class="barra-leitura">
+        <div id="abas" role="tablist"></div>
+        <div id="grupos"></div>
+        <small>Um trecho sem grifo também pode ser relevante.</small>
+        <small id="sem-integra" class="alerta-texto" hidden>Inteiro teor indisponível: este é só o texto do DJEN.</small>
+      </div>
+      <div id="texto" tabindex="0"></div>
+    </section>
+    <section id="formulario" aria-label="Perguntas"></section>
+  </main>
+  <script src="js/campos.js"></script>
+  <script src="js/verificacoes.js"></script>
+  <script src="js/grifos.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
