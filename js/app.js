@@ -492,6 +492,15 @@
             el('td', {}, String(d.raspagem)), el('td', {}, String(d.planilha))))) : el('p', {}, 'Sem diferenças.')));
   }
 
+  function blocoObservacoes() {
+    const area = el('textarea', { rows: 5, 'aria-label': 'Observações gerais sobre este processo', disabled: referencia,
+      placeholder: 'Dúvidas, trechos ilegíveis, algo que as perguntas não cobrem… (opcional)', style: 'width:100%' });
+    area.value = coleta.observacoes ?? '';
+    area.addEventListener('input', () => { coleta.observacoes = area.value; salvar(); });
+    return el('fieldset', { id: 'observacoes' }, el('legend', {}, 'Observações gerais'),
+      el('span', { class: 'ajuda' }, 'Opcional. Vale para o processo todo. Fica registrado na cópia e na entrega.'), area);
+  }
+
   function montarFormulario() {
     campos = new Map();
     caixas = new Map();
@@ -500,7 +509,7 @@
     $('formulario').replaceChildren(...[resumo, referencia ? blocoReferencia() : null,
       el('fieldset', {}, el('legend', {}, 'Processo'), ...porGrupo('processo', coleta.processo, 'processo')),
       ...Object.entries(coleta.reus).map(([id, r]) => blocoReu(id, r)),
-      referencia ? null : blocoNovoReu(), referencia ? null : blocoProblemas()].filter(Boolean));
+      referencia ? null : blocoNovoReu(), referencia ? null : blocoProblemas(), blocoObservacoes()].filter(Boolean));
     atualizar();
   }
 

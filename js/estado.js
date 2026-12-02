@@ -12,7 +12,7 @@
   function novaColeta(processo) {
     return { processo: respostas(processo.prefill, 'prefill'),
       reus: Object.fromEntries(processo.reus.map((r) => [r.id, novoReu(respostas(r.prefill, 'prefill'))])),
-      justificativas: {}, problemas: [], temEmbargos: processo.decisoes.some((d) => d.tipo === 'embargos') };
+      justificativas: {}, problemas: [], observacoes: '', temEmbargos: processo.decisoes.some((d) => d.tipo === 'embargos') };
   }
 
   function coletaDeReferencia(processo) {
@@ -24,7 +24,7 @@
         reu.crimes = Object.fromEntries(Object.entries(dados.crimes).map(([c, o]) => [c, respostas(o, 'referencia')]));
         return [r.id, reu];
       })),
-      justificativas: {}, problemas: [], temEmbargos: processo.decisoes.some((d) => d.tipo === 'embargos') };
+      justificativas: {}, problemas: [], observacoes: '', temEmbargos: processo.decisoes.some((d) => d.tipo === 'embargos') };
   }
 
   const comparavel = (v) => String(v).trim().replace(/\s+/g, ' ').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -71,7 +71,9 @@
   function carregar(armazenamento, chave) {
     try {
       const c = JSON.parse(armazenamento.getItem(chave));
-      return c && c.processo && c.reus && c.justificativas && c.problemas ? c : null;
+      if (!(c && c.processo && c.reus && c.justificativas && c.problemas)) return null;
+      c.observacoes = String(c.observacoes ?? ''); // rascunhos anteriores ao campo
+      return c;
     } catch (e) {
       return null;
     }
@@ -131,6 +133,7 @@
     }
     // Justificativas não são trazidas: os alertas são conferidos de novo.
     coleta.problemas = copia.problemas;
+    coleta.observacoes = String(copia.observacoes ?? '');
     return { coleta, trechosPerdidos };
   }
 
@@ -249,6 +252,7 @@
       const processo = pacote.processos.find((p) => p.numero === numero);
       if (!processo) { ignorados.push(numero); continue; }
       let coleta = JSON.parse(JSON.stringify(guardada)), trechosPerdidos = 0, refazerJustificativas = false;
+      coleta.observacoes = String(coleta.observacoes ?? '');
       if (chave !== chaveRascunho(pacote, numero)) {
         const recuperada = reaproveitar(guardada, processo);
         refazerJustificativas = Object.keys(guardada.justificativas).length > 0;
